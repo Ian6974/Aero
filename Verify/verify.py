@@ -42,7 +42,7 @@ class AuthView(discord.ui.LayoutView):
             return
 
         if role in member.roles:
-            await interaction.response.send_message("이미 인증을 완료하여 역할을 가지고 계십니다!", ephemeral=True)
+            await interaction.response.send_message("이미 인증을 완료하였습니다.", ephemeral=True)
         else:
             try:
                 await member.add_roles(role)
