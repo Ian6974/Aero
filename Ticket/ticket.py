@@ -20,7 +20,7 @@ class TicketCloseView(discord.ui.LayoutView):
         close_button.callback = self.close_callback
 
         container = discord.ui.Container(
-            discord.ui.TextDisplay(content=f"## 🎫 {value} 티켓"),
+            discord.ui.TextDisplay(content=f"{value} 티켓"),
             discord.ui.TextDisplay(content=f"{user_mention}님 환영합니다.\n관리자가 확인 후 답변드리겠습니다. 문의 내용을 남겨주세요."),
             discord.ui.Separator(),
             discord.ui.ActionRow(close_button)
@@ -28,8 +28,8 @@ class TicketCloseView(discord.ui.LayoutView):
         self.add_item(container)
 
     async def close_callback(self, interaction: discord.Interaction):
-        await interaction.response.send_message("잠시 후 티켓 채널이 삭제됩니다.", ephemeral=False)
-        await interaction.channel.delete(reason="티켓 종료")
+        await interaction.response.send_message("티켓 채널이 삭제됩니다.", ephemeral=False)
+        await interaction.channel.delete(reason="티켓 닫기")
 
 
 class TicketDropdownView(discord.ui.LayoutView):
